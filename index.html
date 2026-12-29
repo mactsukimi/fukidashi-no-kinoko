@@ -360,7 +360,7 @@ function monthBorderInfo(mush){
   if(mush.totalWorkPower==null || mush.remainingSeconds==null) return {incomplete:true};
   const now = Date.now();
   const T = (mush.targetCompleteAt - now)/1000;
-  const R = mush.remainingSeconds;
+  const R = (expectedCompleteAt(mush) - now)/1000;
   const P = mush.totalWorkPower;
   if(T<=0 || R<=0) return {incomplete:true};
   const borderPower = P * R / T;
